@@ -1,0 +1,263 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: transparent;
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.container {
+  background-color: rgba(30, 30, 30, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  overflow: hidden; /* Important for resizing */
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  background-color: rgba(255, 215, 0, 0.1);
+  cursor: grab;
+  -webkit-app-region: drag;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.drag-handle {
+  font-weight: bold;
+  font-size: 13px;
+  color: #ffd700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.controls {
+  -webkit-app-region: no-drag;
+  display: flex;
+  gap: 6px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}
+
+.controls button:hover {
+  color: #fff;
+}
+
+#close-btn:hover {
+  color: #ff4444;
+}
+
+.content {
+  flex: 1;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.label {
+  color: #ccc;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.price-container {
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.right-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  overflow: hidden;
+}
+
+.price-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sparkline {
+  fill: none;
+  stroke: #ffd700;
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 15px;
+  color: #fff;
+}
+
+.change {
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.change.up {
+  color: #4caf50;
+}
+
+.change.down {
+  color: #f44336;
+}
+
+.sub-price {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.sub-label {
+  color: #888;
+  font-size: 11px;
+}
+
+.footer {
+  padding: 3px 10px;
+  font-size: 9px;
+  color: #666;
+  text-align: right;
+  background-color: rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* New Status Styles */
+.price-status {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 1px 4px;
+  border-radius: 4px;
+  margin-right: 6px;
+  display: none; /* Hidden by default */
+}
+
+.price-status.status-high {
+  display: inline-block;
+  background-color: #f44336; /* Red background */
+  color: white;
+}
+
+.price-status.status-low {
+  display: inline-block;
+  background-color: #00c853; /* Green background */
+  color: white;
+}
+
+.range-val {
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+/* Mini Mode Styles */
+.mini-mode .container {
+  border: 1px solid rgba(255, 215, 0, 0.1); /* Subtler border */
+}
+
+.mini-mode .header .drag-handle span {
+  display: none; /* Hide title text */
+}
+
+.mini-mode .header {
+  padding: 0 4px; /* Minimal padding */
+  height: 20px;
+}
+
+.mini-mode .controls button {
+  font-size: 10px;
+}
+
+/* Hide rows in mini mode */
+.mini-mode #range-row, 
+.mini-mode .footer, 
+.mini-mode #price-status,
+.mini-mode #london-change,
+.mini-mode .left-col {
+  display: none !important;
+}
+
+/* Adjust London row for mini mode */
+.mini-mode #london-row {
+  justify-content: center;
+  padding: 0;
+  margin-top: 2px;
+}
+
+.mini-mode .price-line {
+  justify-content: center;
+  width: 100%;
+}
+
+.mini-mode .price {
+  font-size: 18px; /* Larger price */
+}
+
+.mini-mode .sparkline {
+  height: 20px;
+  width: 50px;
+  margin-left: 5px;
+}
+
+/* Logic for trend colors */
+.trend-up {
+  color: #ff4444 !important; /* Red for up (China logic) */
+}
+
+.trend-down {
+  color: #00c853 !important; /* Green for down */
+}
+
+/* Responsive Hide Logic */
+@media (max-width: 200px) {
+  .header .drag-handle span { display: none; } /* Hide title text */
+  .header .drag-handle i { font-size: 14px; }
+  .label { font-size: 11px; }
+  .price { font-size: 13px; }
+  #icbc-row { display: none !important; } /* Hide ICBC row */
+  .footer { display: none; } /* Hide footer */
+  .change { display: none; } /* Hide change percent */
+}
+
+@media (max-height: 80px) {
+  .header { padding: 2px 4px; }
+  .controls { display: none; } /* Hide controls */
+  #icbc-row { display: none !important; }
+  .footer { display: none; }
+}

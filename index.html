@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Price Widget</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Use a local font or system font to avoid network lag, but CDN for icons is standard -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="drag-handle">
+        <i class="fas fa-coins" style="color:#ffd700;"></i>
+        <span>实时金价</span>
+      </div>
+      <div class="controls">
+        <button id="mini-btn" title="切换模式">_</button>
+        <button id="refresh-btn" title="刷新">↻</button>
+        <button id="close-btn" title="关闭">✕</button>
+      </div>
+    </div>
+    
+    <div class="content">
+      <!-- London Gold -->
+      <div class="row" id="london-row">
+        <div class="left-col">
+          <div class="label">伦敦金 (USD)</div>
+        </div>
+        <div class="right-col">
+          <div class="price-line">
+            <span class="price-status" id="price-status"></span>
+            <span class="price" id="london-price">Loading...</span>
+            <svg id="london-chart" width="40" height="15" class="sparkline"></svg>
+            <span class="change" id="london-change">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day High/Low Row -->
+      <div class="row" id="range-row">
+        <div class="label">今日范围</div>
+        <div class="price-container">
+          <span class="sub-label">高:</span> <span id="day-high" class="range-val">--</span>
+          <span class="sub-label" style="margin-left:8px;">低:</span> <span id="day-low" class="range-val">--</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <span id="last-update">等待更新...</span>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
